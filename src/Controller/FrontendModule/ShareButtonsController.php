@@ -1,14 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 /**
- * Contao Open Source CMS
+ * Contao Open Source CMS.
  *
  * simple extension to provide a share buttons module
  *
  * @copyright inspiredminds 2014-2019
- * @package   sharebuttons
- * @link      http://www.inspiredminds.at
- * @author    Fritz Michael Gschwantner <fmg@inspiredminds.at>
+ * @see      http://www.inspiredminds.at
  * @license   LGPL-3.0-or-later
  */
 
@@ -30,7 +30,7 @@ class ShareButtonsController extends AbstractFrontendModuleController
         $template->sharebuttons = ShareButtons::createInsertTag(
             $model->sharebuttons_networks,
             $model->sharebuttons_theme,
-            $model->sharebuttons_template
+            $model->sharebuttons_template,
         );
 
         return $template->getResponse();

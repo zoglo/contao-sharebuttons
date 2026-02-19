@@ -29,9 +29,9 @@ $GLOBALS['TL_LANG']['sharebuttons']['create_pdf'] = "Seite als PDF downloaden";
 $GLOBALS['TL_LANG']['sharebuttons']['mail_subject'] = "Website Empfehlung";
 
 $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'] = "Share buttons";
-$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_networks'] = array('Share buttons','Wähle die share buttons aus, die sichtbar sein sollen');
-$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_template'] = array('Template','Template für die Share buttons. Dateiname beginnt mit sharebuttons_');
-$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_theme'] = array('Theme','Wähle ein Theme aus, das für die buttons verwendet wird');
+$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_networks'] = ['Share buttons','Wähle die share buttons aus, die sichtbar sein sollen'];
+$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_template'] = ['Template','Template für die Share buttons. Dateiname beginnt mit sharebuttons_'];
+$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_theme'] = ['Theme','Wähle ein Theme aus, das für die buttons verwendet wird'];
 
 $GLOBALS['TL_LANG']['tl_content']['sharebuttons_legend'] = $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'];
 $GLOBALS['TL_LANG']['tl_module']['sharebuttons_legend'] = $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'];
@@ -39,7 +39,7 @@ $GLOBALS['TL_LANG']['tl_news_archive']['sharebuttons_legend'] = $GLOBALS['TL_LAN
 $GLOBALS['TL_LANG']['tl_article']['sharebuttons_legend'] = $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'];
 $GLOBALS['TL_LANG']['tl_calendar']['sharebuttons_legend'] = $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'];
 
-$GLOBALS['TL_LANG']['CTE']['sharebuttons'] = array('Share buttons', 'Buttons zum teilen von Seitenlinks auf sozialen Netzwerken.');
+$GLOBALS['TL_LANG']['CTE']['sharebuttons'] = ['Share buttons', 'Buttons zum teilen von Seitenlinks auf sozialen Netzwerken.'];
 $GLOBALS['TL_LANG']['FMD']['sharebuttons'] = $GLOBALS['TL_LANG']['CTE']['sharebuttons'];
 
 $GLOBALS['TL_LANG']['sharebuttons']['networks']['print'] =  'Drucken';

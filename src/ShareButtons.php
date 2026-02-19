@@ -1,14 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 /**
- * Contao Open Source CMS
+ * Contao Open Source CMS.
  *
  * simple extension to provide a share buttons module
  *
  * @copyright inspiredminds 2015-2019
- * @package   sharebuttons
- * @link      http://www.inspiredminds.at
- * @author    Fritz Michael Gschwantner <fmg@inspiredminds.at>
+ * @see      http://www.inspiredminds.at
  * @license   LGPL-3.0-or-later
  */
 
@@ -32,8 +32,9 @@ use Contao\Template;
 
 class ShareButtons
 {
-    const DEFAULT_THEME = '';
-    const DEFAULT_TEMPLATE = 'sharebuttons_default';
+    public const DEFAULT_THEME = '';
+
+    public const DEFAULT_TEMPLATE = 'sharebuttons_default';
 
     public static function createShareButtons($networks, $theme = self::DEFAULT_THEME, $template = self::DEFAULT_TEMPLATE, $url = null, $title = null, $description = null, $image = null, $articleId = null)
     {
@@ -45,29 +46,35 @@ class ShareButtons
         }
 
         // try to deserialize
-        if (is_string($networks))
+        if (\is_string($networks)) {
             $networks = StringUtil::deserialize($networks);
+        }
 
         $networks = array_intersect($networks, array_keys($GLOBALS['sharebuttons']['networks']));
 
         // if there are no networks, don't do anything
-        if (!is_array($networks) || count($networks) == 0)
+        if (0 === \count($networks)) {
             return '';
+        }
 
         // process theme
-        if ($theme == 'sharebuttons_none' || $theme == 'none' || !in_array($theme, array_keys($GLOBALS['sharebuttons']['themes'])))
+        if ('sharebuttons_none' === $theme || 'none' === $theme || !\in_array($theme, array_keys($GLOBALS['sharebuttons']['themes']), true)) {
             $theme = '';
+        }
 
         // force theme to fontawesome if fontawesome template is used
-        if (stripos($template, 'fontawesome') !== false && $theme !== '' && $theme !== 'text')
+        if (false !== stripos((string) $template, 'fontawesome') && '' !== $theme && 'text' !== $theme) {
             $theme = 'fontawesome';
+        }
         // force template to fontawesome if fontawesome theme is used
-        elseif ($theme == 'fontawesome')
+        elseif ('fontawesome' === $theme) {
             $template = 'sharebuttons_fontawesome';
+        }
 
         // check for empty template
-        if (!$template)
+        if (!$template) {
             $template = self::DEFAULT_TEMPLATE;
+        }
 
         // create share buttons template
         $objButtonsTemplate = new FrontendTemplate($template);
@@ -76,32 +83,34 @@ class ShareButtons
         $objButtonsTemplate->networks = $networks;
 
         // determine the share image (e.g. for pinterest)
-        if (!$image && isset($GLOBALS['SOCIAL_IMAGES']) && is_array($GLOBALS['SOCIAL_IMAGES']) && count($GLOBALS['SOCIAL_IMAGES']) > 0)
-            $image = Environment::get('base') . $GLOBALS['SOCIAL_IMAGES'][0];
+        if (!$image && isset($GLOBALS['SOCIAL_IMAGES']) && \is_array($GLOBALS['SOCIAL_IMAGES']) && \count($GLOBALS['SOCIAL_IMAGES']) > 0) {
+            $image = Environment::get('base').$GLOBALS['SOCIAL_IMAGES'][0];
+        }
 
         // process url
-        if ($url && stripos($url, 'http') !== 0)
-            $url = Environment::get('base') . $url;
+        if ($url && 0 !== stripos((string) $url, 'http')) {
+            $url = Environment::get('base').$url;
+        }
 
         // assign url, title, theme, image, description to template
-        $objButtonsTemplate->url = rawurlencode($url ?: Environment::get('base') . Environment::get('request'));
-        $objButtonsTemplate->title = rawurlencode(strip_tags($title ?: ($objPage->pageTitle ?: $objPage->title)));
+        $objButtonsTemplate->url = rawurlencode((string) $url ?: Environment::get('base').Environment::get('request'));
+        $objButtonsTemplate->title = rawurlencode(strip_tags($title ?: ((string) (string) $objPage->pageTitle ?: $objPage->title)));
         $objButtonsTemplate->theme = $theme;
-        $objButtonsTemplate->image = rawurlencode($image);
-        $objButtonsTemplate->description = rawurlencode(strip_tags($description ?: $objPage->description));
+        $objButtonsTemplate->image = rawurlencode((string) $image);
+        $objButtonsTemplate->description = rawurlencode(strip_tags((string) $description ?: (string) $objPage->description));
 
         // add translations to template
         $translations = $GLOBALS['TL_LANG']['sharebuttons'];
-        $translations['mail_subject'] = rawurlencode($translations['mail_subject']);
+        $translations['mail_subject'] = rawurlencode((string) $translations['mail_subject']);
         $objButtonsTemplate->lang = $translations;
 
         // add PDF link
-        if (\in_array('pdf', $networks)) {
+        if (\in_array('pdf', $networks, true)) {
             $objArticle = $articleId ? ArticleModel::findById($articleId) : ArticleModel::findPublishedByPidAndColumn($objPage->id, 'main');
 
             if (null !== $objArticle) {
                 $request = Environment::get('indexFreeRequest');
-                $objButtonsTemplate->pdfLink = $request . ((strpos($request, '?') !== false) ? '&amp;' : '?') . 'pdf=' . $objArticle->id;
+                $objButtonsTemplate->pdfLink = $request.(str_contains((string) $request, '?') ? '&amp;' : '?').'pdf='.$objArticle->id;
             }
         }
 
@@ -110,14 +119,16 @@ class ShareButtons
             $GLOBALS['TL_CSS'][] = 'system/modules/sharebuttons/assets/base.css||static';
             $css_theme = $GLOBALS['sharebuttons']['themes'][$theme][1];
 
-            if (defined('TL_ROOT')) {
-                $projectDir = constant('TL_ROOT');
-            } else {
+            if (\defined('TL_ROOT')) {
+                $projectDir = \constant('TL_ROOT');
+            }
+            else {
                 $projectDir = System::getContainer()->getParameter('kernel.project_dir');
             }
 
-            if (is_file($projectDir . '/' . $css_theme))
-                $GLOBALS['TL_CSS'][] = $css_theme . '||static';
+            if (is_file($projectDir.'/'.$css_theme)) {
+                $GLOBALS['TL_CSS'][] = $css_theme.'||static';
+            }
         }
 
         // insert javascript
@@ -127,17 +138,17 @@ class ShareButtons
         return $objButtonsTemplate->parse();
     }
 
-    public static function createInsertTag($networks, $theme = '', $template = '', $articleId = null)
+    public static function createInsertTag($networks, $theme = '', $template = '', $articleId = null): string
     {
         // try to deserialize
-        if (is_string($networks)) {
+        if (\is_string($networks)) {
             $networks = StringUtil::deserialize($networks, true);
         }
 
         $networks = array_intersect($networks, array_keys($GLOBALS['sharebuttons']['networks']));
 
         // check for networks
-        if (!\is_array($networks) || count($networks) === 0) {
+        if (0 === \count($networks)) {
             return '';
         }
 
@@ -158,23 +169,13 @@ class ShareButtons
         }
 
         // build insert tag
-        $strInsertTag = '{{sharebuttons::' . implode('::', $elements) . '}}';
-
-        // return insert tag
-        return $strInsertTag;
+        return '{{sharebuttons::'.implode('::', $elements).'}}';
     }
 
-
     /**
-     * parseArticles hook for news
-     *
-     * @param \Template $objTemplate
-     * @param array $arrData
-     * @param \Module $objModule
-     *
-     * @return void
+     * parseArticles hook for news.
      */
-    public function parseArticles(Template $objTemplate, $arrData, Module $objModule)
+    public function parseArticles(Template $objTemplate, array $arrData, Module $objModule): void
     {
         // check for news module
         if (!$objModule instanceof ModuleNews) {
@@ -191,14 +192,14 @@ class ShareButtons
         $strSharebuttons = '';
 
         // check if there are any networks
-        if (count($arrNetworks) > 0) {
+        if (\count($arrNetworks) > 0) {
             // set data
             $theme = $objArchive->sharebuttons_theme;
             $template = $objArchive->sharebuttons_template;
             $url = $objTemplate->link;
             $title = $arrData['headline'];
             $description = $arrData['teaser'];
-            $image = ($objTemplate->addImage && $objTemplate->singleSRC) ? Environment::get('base') . $objTemplate->singleSRC : null;
+            $image = $objTemplate->addImage && $objTemplate->singleSRC ? Environment::get('base').$objTemplate->singleSRC : null;
 
             // create the share buttons
             $strSharebuttons = self::createShareButtons($arrNetworks, $theme, $template, $url, $title, $description, $image);
@@ -208,16 +209,13 @@ class ShareButtons
         $objTemplate->sharebuttons = $strSharebuttons;
     }
 
-
     /**
-     * parseTemplate hook for articles and events
-     *
-     * @param \Template $objTempalte
+     * parseTemplate hook for articles and events.
      */
-    public function parseTemplate(Template $objTemplate)
+    public function parseTemplate(Template $objTemplate): void
     {
         // check for mod_article template
-        if (stripos($objTemplate->getName(), 'mod_article') !== false) {
+        if (false !== stripos($objTemplate->getName(), 'mod_article')) {
             // prepare sharebuttons string
             $strSharebuttons = '';
 
@@ -241,7 +239,7 @@ class ShareButtons
             // set sharebuttons variable
             $objTemplate->sharebuttons = $strSharebuttons;
         } // check for event template
-        elseif (stripos($objTemplate->getName(), 'event_') === 0) {
+        elseif (0 === stripos($objTemplate->getName(), 'event_')) {
             // prepare sharebuttons string
             $strSharebuttons = '';
 
@@ -264,7 +262,6 @@ class ShareButtons
                     // create the share buttons
                     $strSharebuttons = self::createShareButtons($networks, $theme, $template, $url, $title, $description, $image);
                 }
-
             }
 
             // set sharebuttons variable
@@ -272,12 +269,11 @@ class ShareButtons
         }
     }
 
-
     /**
-     * replaceInsertTag hook
+     * replaceInsertTag hook.
      *
      * @param string $strTag
-     * @param bool $blnCache
+     * @param bool   $blnCache
      *
      * @return string
      */
@@ -287,41 +283,42 @@ class ShareButtons
         $arrTag = explode('::', $strTag);
 
         // check for share button tag
-        if ($arrTag[0] !== 'sharebuttons')
+        if ('sharebuttons' !== $arrTag[0]) {
             return false;
-        else
-            array_shift($arrTag);
+        }
+
+        array_shift($arrTag);
 
         // determine theme, networks and template
-        $networks = array();
+        $networks = [];
         $theme = self::DEFAULT_THEME;
         $template = self::DEFAULT_TEMPLATE;
         $articleId = null;
 
         // go through each parameter
-        while (count($arrTag) > 0) {
+        while (\count($arrTag) > 0) {
             // get the parameter
             $strParam = array_shift($arrTag);
 
             // check for theme
-            if (in_array($strParam, array_keys($GLOBALS['sharebuttons']['themes']))) {
+            if (\in_array($strParam, array_keys($GLOBALS['sharebuttons']['themes']), true)) {
                 $theme = $strParam;
                 continue;
             }
 
             // check for template
-            if (strpos($strParam, 'sharebuttons_') !== false) {
+            if (str_contains($strParam, 'sharebuttons_')) {
                 $template = $strParam;
                 continue;
             }
 
             // check for article id
             if (is_numeric($strParam)) {
-                $articleId = (int)$strParam;
+                $articleId = (int) $strParam;
             }
 
             // check for networks
-            if (count($networks) == 0) {
+            if (0 === \count($networks)) {
                 $networks = array_intersect(explode(':', $strParam), array_keys($GLOBALS['sharebuttons']['networks']));
             }
         }
@@ -330,15 +327,9 @@ class ShareButtons
         return self::createShareButtons($networks, $theme, $template, null, null, null, null, $articleId);
     }
 
-
     /**
      * This dynamically allows PDF printing by checking whether a "pdf" share
      * network is enabled for the article itself or one of its content elements.
-     *
-     * @param Model $objElement
-     * @param bool $blnReturn
-     *
-     * @return bool
      */
     public function isVisibleElement(Model $objElement, bool $blnReturn): bool
     {
@@ -348,32 +339,32 @@ class ShareButtons
 
         $articleId = Input::get('pdf');
 
-        if (null === $articleId || (int)$objElement->id !== (int)$articleId) {
+        if (null === $articleId || (int) $objElement->id !== (int) $articleId) {
             return $blnReturn;
         }
 
         $printable = $objElement->printable;
 
-        if ((int)$printable === 1) {
+        if (1 === (int) $printable) {
             return $blnReturn;
         }
 
         $options = StringUtil::deserialize($printable, true);
 
-        if (\in_array('pdf', $options)) {
+        if (\in_array('pdf', $options, true)) {
             return $blnReturn;
         }
 
         $articleNetworks = StringUtil::deserialize($objElement->sharebuttons_networks, true);
 
-        if (\in_array('pdf', $articleNetworks)) {
+        if (\in_array('pdf', $articleNetworks, true)) {
             $options[] = 'pdf';
             $objElement->printable = serialize($options);
 
             return $blnReturn;
         }
 
-        $elements = ContentModel::findPublishedByPidAndTable((int)$objElement->id, $objElement->getTable());
+        $elements = ContentModel::findPublishedByPidAndTable((int) $objElement->id, $objElement->getTable());
 
         if (null === $elements) {
             return $blnReturn;
@@ -386,7 +377,7 @@ class ShareButtons
 
             $elementNetworks = StringUtil::deserialize($element->sharebuttons_networks, true);
 
-            if (\in_array('pdf', $elementNetworks)) {
+            if (\in_array('pdf', $elementNetworks, true)) {
                 $options[] = 'pdf';
                 $objElement->printable = serialize($options);
 
@@ -397,9 +388,8 @@ class ShareButtons
         return $blnReturn;
     }
 
-
     /**
-     * DCA functions
+     * DCA functions.
      */
     public function getNetworks(DataContainer $dc)
     {
@@ -419,11 +409,19 @@ class ShareButtons
         return $networks;
     }
 
-    public function getButtonThemes()
+    /**
+     * @return mixed[]
+     */
+    public function getButtonThemes(): array
     {
-        $themes = array('' => $GLOBALS['TL_LANG']['sharebuttons']['no_theme']);
-        foreach ($GLOBALS['sharebuttons']['themes'] as $k => $v)
+        $themes = [
+            '' => $GLOBALS['TL_LANG']['sharebuttons']['no_theme'],
+        ];
+
+        foreach ($GLOBALS['sharebuttons']['themes'] as $k => $v) {
             $themes[$k] = $v[0];
+        }
+
         return $themes;
     }
 
@@ -441,8 +439,8 @@ class ShareButtons
             return $request && $container->get('contao.routing.scope_matcher')->isBackendRequest($request);
         }
 
-        if (defined('TL_MODE')) {
-            return 'BE' === constant('TL_MODE');
+        if (\defined('TL_MODE')) {
+            return 'BE' === \constant('TL_MODE');
         }
 
         return false;

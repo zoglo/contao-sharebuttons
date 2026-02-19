@@ -29,9 +29,9 @@ $GLOBALS['TL_LANG']['sharebuttons']['create_pdf'] = "create PDF";
 $GLOBALS['TL_LANG']['sharebuttons']['mail_subject'] = "Website recommendation";
 
 $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'] = "Share buttons";
-$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_networks'] = array('Share buttons','Choose the share buttons to be shown');
-$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_template'] = array('Template','Used Template for frontend rendering. Starts with sharebuttons_');
-$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_theme'] = array('Theme','Choose an optional theme for the buttons');
+$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_networks'] = ['Share buttons','Choose the share buttons to be shown'];
+$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_template'] = ['Template','Used Template for frontend rendering. Starts with sharebuttons_'];
+$GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_theme'] = ['Theme','Choose an optional theme for the buttons'];
 
 $GLOBALS['TL_LANG']['tl_content']['sharebuttons_legend'] = $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'];
 $GLOBALS['TL_LANG']['tl_module']['sharebuttons_legend'] = $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'];
@@ -39,7 +39,7 @@ $GLOBALS['TL_LANG']['tl_news_archive']['sharebuttons_legend'] = $GLOBALS['TL_LAN
 $GLOBALS['TL_LANG']['tl_article']['sharebuttons_legend'] = $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'];
 $GLOBALS['TL_LANG']['tl_calendar']['sharebuttons_legend'] = $GLOBALS['TL_LANG']['sharebuttons']['sharebuttons_legend'];
 
-$GLOBALS['TL_LANG']['CTE']['sharebuttons'] = array('Share buttons', 'Social share buttons with optional theme.');
+$GLOBALS['TL_LANG']['CTE']['sharebuttons'] = ['Share buttons', 'Social share buttons with optional theme.'];
 $GLOBALS['TL_LANG']['FMD']['sharebuttons'] = $GLOBALS['TL_LANG']['CTE']['sharebuttons'];
 
 $GLOBALS['TL_LANG']['sharebuttons']['networks']['pdf'] = 'create PDF';
