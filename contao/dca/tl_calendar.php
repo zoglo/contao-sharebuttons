@@ -4,7 +4,7 @@
  * Contao Open Source CMS
  *
  * simple extension to provide a share buttons module
- * 
+ *
  * @copyright inspiredminds 2014-2019
  * @package   sharebuttons
  * @link      http://www.inspiredminds.at
@@ -14,13 +14,7 @@
 
 use Contao\CalendarBundle\ContaoCalendarBundle;
 
-if (class_exists(Contao\ModuleLoader::class)) {
-	$add = \in_array('calendar', Contao\ModuleLoader::getActive());
-} else {
-	$add = class_exists(ContaoCalendarBundle::class);
-}
-
-if ($add) {
+if (class_exists(ContaoCalendarBundle::class)) {
 	/**
 	 * Add palettes to tl_calendar
 	 */

@@ -6,13 +6,13 @@ Contao Share Buttons
 
 Simple extension to provide share buttons as a module, content element and for news articles in Contao. In each case you have the same set of options.
 
-![Element settings](https://raw.githubusercontent.com/fritzmg/contao-sharebuttons/master/element.png)
+![Element settings](./docs/images/element.png)
 
 ## Themes
 
 In each case you can also set an optional theme. If you select a theme, basic styling is included for the buttons, making them align horizontally and applying background images. These are the current available themes:
 
-![Available themes](https://raw.githubusercontent.com/fritzmg/contao-sharebuttons/master/buttons.png)
+![Available themes](./docs/images/buttons.png)
 
 From top to bottom:
 
@@ -34,7 +34,7 @@ The following themes offer higher resolution images for devices with high DPI:
 - Light
 - Shadow
 - Simple Flat
-- Simple Icons Black 
+- Simple Icons Black
 - Simple Icons White
 
 ## Template

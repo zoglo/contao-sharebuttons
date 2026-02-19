@@ -1,19 +1,19 @@
 {
     "name": "fritzmg/contao-sharebuttons",
     "description": "Simple Contao extension to provide share buttons as a module and content element",
-    "keywords":["contao", "share", "buttons", "social", "facebook", "twitter"],
-    "type": "contao-module",
-    "homepage": "http://www.inspiredminds.at",
+    "keywords": ["contao", "share", "buttons", "social", "facebook", "twitter"],
+    "type": "contao-bundle",
+    "homepage": "https://www.inspiredminds.at",
     "license": "LGPL-3.0-or-later",
-    "authors":[
+    "authors": [
         {
             "name": "Fritz Michael Gschwantner",
-            "homepage": "http://www.inspiredminds.at",
+            "homepage": "https://www.inspiredminds.at",
             "email": "fmg@inspiredminds.at",
             "role": "Developer"
         }
     ],
-    "support":{
+    "support": {
         "email": "fmg@inspiredminds.at",
         "issues": "https://github.com/fritzmg/contao-sharebuttons/issues",
         "source": "https://github.com/fritzmg/contao-sharebuttons",
@@ -26,25 +26,21 @@
         }
     ],
     "require":{
-        "php": ">=7.1",
-        "contao/core-bundle": "^4.4 || ^5.0",
-        "contao-community-alliance/composer-plugin": "^2.4 || ^3.0"
+        "php": "^8.2",
+        "contao/core-bundle": "^5.7"
     },
-    "replace": {
-        "contao-legacy/sharebuttons": "self.version"
+    "require-dev": {
+        "contao/manager-plugin": "^2.0"
     },
-    "extra":{
-        "contao":{
-            "sources":{
-                "system/modules/sharebuttons": "system/modules/sharebuttons"
-            }
-        }
+    "conflict": {
+        "contao/manager-plugin": "<2.0 || >=3.0"
     },
     "autoload": {
-        "classmap": [
-            "system/modules/sharebuttons/classes/",
-            "system/modules/sharebuttons/elements/",
-            "system/modules/sharebuttons/modules/"
-        ]
+        "psr-4": {
+            "InspiredMinds\\ContaoShareButtonsBundle\\": "src/"
+        }
+    },
+    "extra": {
+        "contao-manager-plugin": "InspiredMinds\\ContaoShareButtonsBundle\\ContaoManager\\Plugin"
     }
 }

@@ -1,0 +1,8 @@
+services:
+    _defaults:
+        autoconfigure: true
+        autowire: true
+
+    InspiredMinds\ContaoShareButtons\:
+        resource: ../src
+        exclude: ../src/{ContaoManager,ContaoNewsSortingBundle.php,ShareButtons.php}
